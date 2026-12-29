@@ -1,3 +1,10 @@
+vim.pack.add({
+    "https://github.com/nvim-tree/nvim-web-devicons",
+    "https://github.com/nvim-lualine/lualine.nvim"
+})
+
+require("lualine").setup()
+
 -- Style
 vim.opt.number = true
 vim.opt.colorcolumn = "121"
@@ -5,7 +12,8 @@ vim.opt.cursorline = true
 vim.opt.wrap = false
 vim.opt.splitbelow = true
 vim.opt.splitright = true
-vim.cmd("colorscheme sorbet")
+vim.opt.showmode = false
+vim.cmd("colorscheme catppuccin")
 
 -- File And Backup
 vim.opt.writebackup = false
