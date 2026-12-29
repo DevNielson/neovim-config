@@ -1,9 +1,17 @@
 vim.pack.add({
     "https://github.com/nvim-tree/nvim-web-devicons",
-    "https://github.com/nvim-lualine/lualine.nvim"
+    "https://github.com/nvim-lualine/lualine.nvim",
+    { src = "https://github.com/catppuccin/nvim", name = "catppuccin" }
 })
 
 require("lualine").setup()
+
+require("catppuccin").setup {
+    styles = {
+        comments = { "bold", "italic" },
+        conditionals = {}
+    }
+}
 
 -- Style
 vim.opt.number = true
@@ -13,7 +21,7 @@ vim.opt.wrap = false
 vim.opt.splitbelow = true
 vim.opt.splitright = true
 vim.opt.showmode = false
-vim.cmd("colorscheme catppuccin")
+vim.cmd("colorscheme catppuccin-nvim")
 
 -- File And Backup
 vim.opt.writebackup = false
@@ -42,7 +50,7 @@ vim.opt.smartindent = true
 vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
 	pattern = "*",
 	callback = function()
-		local FILETYPES = {"json"}
+		local FILETYPES = { "json" }
 
 		local spaces = 4
 		for i = 1, #FILETYPES do
